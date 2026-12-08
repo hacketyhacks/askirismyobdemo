@@ -1,0 +1,17 @@
+{
+  "name": "ask-iris-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stand-in for MYOB's Ask Iris assistant: answers business questions from the David Mulhall Consulting demo file.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@amplitude/analytics-node": "^1.6.0"
+  }
+}
