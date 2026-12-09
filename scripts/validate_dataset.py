@@ -3,16 +3,32 @@
 Exits non-zero if any check fails. Mirrors the checklist in docs/07_qa_and_validation.md
 and brief section 15.
 """
+import argparse
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-START_DATE = date(2026, 9, 9)
-END_DATE = date(2026, 12, 7)
+WINDOW_LENGTH_DAYS = 90
+
+
+def _parse_end_date():
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--end-date", type=str, default=None,
+                         help="Last day of the dataset's 90-day window, YYYY-MM-DD. "
+                              "Must match the --end-date (or default) used for generate_dataset.py. "
+                              "Defaults to yesterday.")
+    args, _ = parser.parse_known_args()
+    if args.end_date:
+        return date.fromisoformat(args.end_date)
+    return date.today() - timedelta(days=1)
+
+
+END_DATE = _parse_end_date()
+START_DATE = END_DATE - timedelta(days=WINDOW_LENGTH_DAYS - 1)
 
 failures = []
 warnings = []

@@ -13,7 +13,7 @@ python scripts/validate_dataset.py
 | Brief question | How it's checked |
 |---|---|
 | ~100 distinct users? | Row/uniqueness check on `users.csv` |
-| 90-day coverage? | All event timestamps fall within `2026-09-09`–`2026-12-07` |
+| 90-day coverage? | All event timestamps fall within the generated window (90 days ending yesterday by default, or `--end-date` if pinned — `validate_dataset.py` computes the same window `generate_dataset.py` used, rather than a hardcoded date) |
 | Sufficient event volume? | Total Layer A + B events checked against the 25k–65k band |
 | IDs consistent? | Every FK (`user_id`, `account_id`, `query_id`, `conversation_id`) in every child table resolves to its parent table |
 | Event sequences logically coherent? | For each dependency pair (e.g. `invoice_sent` requires a prior `invoice_created`, `bank_reconciliation_completed` requires prior `bank_transaction_imported`/`matched`), no user has the dependent event before its dependency — enforced at generation time (`EVENT_DEPENDENCIES`, `ProductEventSink.emit`) and re-verified by the validator |
@@ -49,6 +49,15 @@ the archetype's designed behaviour rather than a flat, arbitrary rate.
 - `data_sources_referenced` and the ten evaluation dimensions are synthetic placeholders for
   "what a real instrumentation + evaluation pipeline would log," not measurements of the actual
   MYOB Ask Iris product (see [research summary §3](01_research_summary.md)).
+- `query_text`/`response_text` (the conversation text in `ask_iris_events.csv`) are fabricated,
+  not real MYOB transcripts. They're grounded in verified product facts and a hands-on session
+  using Ask Iris in a live MYOB Business file (research summary §2.2) to copy its real response
+  style and refusal wording, but they are still generated text, not logged user data.
+- The dataset's date window is intentionally *not* fixed to a specific calendar range — it
+  defaults to the 90 days ending yesterday, so re-generating on a different day shifts every
+  timestamp forward. The seed-42 spot-check numbers below are unaffected by this (the RNG draw
+  order depends on day-offsets-within-the-window, not on calendar dates), but a byte-for-byte diff
+  against a previously-generated CSV requires pinning `--end-date` to the same value on both runs.
 - A small number of same-day two-session users initially produced out-of-order dependency
   events (random per-session timestamps weren't chronologically sorted); this was a real bug,
   fixed at generation time (sessions on the same day are now timestamp-sorted before emission,

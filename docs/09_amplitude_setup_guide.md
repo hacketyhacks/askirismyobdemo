@@ -77,21 +77,28 @@ something the `/batch`-uploaded events feed into.
    ```
    Populates Agent Analytics' Monitor/Sessions/Evaluators views (path 3 above). Three caveats,
    all inherent to this being a *historical backfill* of a product built for *live* data:
-   - **No real conversation text exists in this dataset** (by design — see
-     [docs/01_research_summary.md](01_research_summary.md) on what's fabricated vs. real). The
-     required `$llm_message` field is a clearly-labeled synthetic placeholder built from
-     structured fields (category, intent, confidence, etc.), not a real transcript. An LLM-as-judge
-     evaluator configured in Amplitude will be judging that placeholder — fine for exploring the
-     UI/workflow, but say so before presenting a resulting "quality score" as if it reflects real
-     conversations.
+   - **Conversation text is fabricated, not a real MYOB transcript** — MYOB hasn't published real
+     Ask Iris conversations, so `ask_iris_events.csv`'s `query_text`/`response_text` columns (used
+     for the `$llm_message` field here) are generated. They're grounded in two things: the
+     verified facts in [docs/01_research_summary.md](01_research_summary.md), and a hands-on
+     session actually using Ask Iris in a live MYOB Business file (see research summary section
+     2.2) to capture its real response style, refusal wording, and report/help-article link
+     patterns. So it reads like Ask Iris — specific figures, "Open [X] Report >" links, the same
+     refusal phrasing observed live for out-of-scope requests — but an LLM-as-judge evaluator
+     configured in Amplitude is still judging fabricated text, not a real conversation. Fine for
+     exploring the UI/workflow; say so before presenting a resulting "quality score" as if it
+     reflects real conversations.
    - **Evaluators don't score retroactively.** After backfilling, go to
      **Agent Analytics → Evaluators → Runs** and trigger a run against the uploaded sessions —
      it won't happen automatically.
    - **Session visibility is capped by your plan's lookback window** (14 days on entry-level
-     plans). Validated live: of 963 conversations, only the ~119 within the last 14 days of the
-     90-day window were browsable in **Sessions**; older ones are ingested (and may still feed
-     Monitor-level aggregates, which typically use longer standard event retention) but are
-     individually locked behind an upgrade.
+     plans). `generate_dataset.py` defaults its 90-day window to end *yesterday* (pass
+     `--end-date YYYY-MM-DD` to override), specifically so the whole 14-day lookback falls inside
+     the dataset's most recent days and stays within reach of an entry-level plan's Sessions view.
+     Validated live: of 963 conversations, only the ~119 within the last 14 days of a 90-day
+     window ending in the past were browsable in **Sessions**; older ones are ingested (and may
+     still feed Monitor-level aggregates, which typically use longer standard event retention) but
+     are individually locked behind an upgrade.
 
 ## Field mapping
 
@@ -118,7 +125,7 @@ something the `/batch`-uploaded events feed into.
 | Cost per successful outcome (brief §7's key distinction) | **Calculated** — requires joining `ask_iris_costs.csv`'s `task_completion_status` against cost, which Amplitude's UI alone won't do; use a notebook/warehouse pull, or Amplitude's formula/computed-property features if your plan includes them |
 | The ten independent AI-quality dimensions | **Native as event properties** via `scripts/amplitude_upload_reference.py`'s `ai_evaluation_recorded` events (chartable/filterable directly), or external BI/notebook analysis on `ask_iris_evaluations.csv` directly if you'd rather keep them off the event stream entirely |
 | Activation (this project's specific definition) | **Calculated**, but now also **pushed as a user property** (`activated`, `activation_date`, etc. via `amplitude_upload_reference.py`'s Identify call) — it's a cross-event, cross-layer join done offline in `user_cohorts.csv`; Amplitude's own "Activation" templates define it differently (typically N uses of a feature) and would need a custom computed cohort to match from raw events alone |
-| True agent-session scoring UI (Agent Analytics' Monitor/Sessions/Evaluators) | **Supported via hand-built `[Agent] ...` events** (`scripts/agent_analytics_upload.py`), validated against a live project — not an SDK-only concept after all, per Amplitude's own FAQ. Caveats: no real conversation text exists in this dataset (synthetic placeholder `$llm_message`), evaluators must be run manually (no retroactive auto-scoring), and Sessions browsing is capped by the plan's lookback window (14 days on entry plans) |
+| True agent-session scoring UI (Agent Analytics' Monitor/Sessions/Evaluators) | **Supported via hand-built `[Agent] ...` events** (`scripts/agent_analytics_upload.py`), validated against a live project — not an SDK-only concept after all, per Amplitude's own FAQ. Caveats: conversation text is fabricated (grounded in hands-on product testing, not a real transcript — see section 5 above), evaluators must be run manually (no retroactive auto-scoring), and Sessions browsing is capped by the plan's lookback window (14 days on entry plans, mitigated by defaulting the dataset's window to end yesterday) |
 
 ## Recommended charts, funnels, cohorts, and dashboards (brief §13)
 

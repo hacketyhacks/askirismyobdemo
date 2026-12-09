@@ -1,6 +1,7 @@
 # Personas and behavioural model
 
-100 synthetic users, observed over a 90-day window (2026-09-09 to 2026-12-07), spread across ~90
+100 synthetic users, observed over a 90-day window (ending yesterday by default — see
+[08_qa_validation.md](08_qa_validation.md) on the dynamic date window), spread across ~90
 business accounts (a handful of accounts have both an owner and a bookkeeper/accountant user,
 reflecting MYOB's accountant-invite workflow).
 

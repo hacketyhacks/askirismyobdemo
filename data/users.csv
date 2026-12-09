@@ -1,101 +1,101 @@
 user_id,account_id,user_role,customer_segment,industry,employee_count,accounting_experience,myob_tenure_months,subscription_tier,ai_familiarity,baseline_engagement,primary_jtbd,behaviour_archetype,ask_iris_adoption_propensity,is_new_signup,signup_date,device_primary,region,timezone,weekend_worker
-user_0001,acct_0001,owner,small_business,Retail,5,intermediate,12,Pro,medium,low,bas_compliance,one_and_done,0.915,False,2025-08-25,desktop,AU,Australia/Sydney,False
-user_0002,acct_0002,owner,small_business,Other Services,8,advanced,50,Lite,high,medium,invoicing,late_bloomer,0.983,False,2022-07-24,desktop,AU,Australia/Sydney,False
-user_0003,acct_0003,owner,sole_trader,Professional Services,0,novice,8,Solo,low,high,invoicing,one_and_done,0.955,False,2026-01-01,desktop,AU,Australia/Sydney,True
-user_0004,acct_0004,owner,sole_trader,Other Services,0,intermediate,0,Solo,medium,high,reconciliation,discover_and_convert,0.799,True,2026-09-17,desktop,AU,Australia/Sydney,False
-user_0005,acct_0005,owner,sole_trader,Retail,0,advanced,79,Lite,high,low,cash_flow_visibility,shallow_repeat,0.982,False,2020-02-20,desktop,AU,Australia/Sydney,False
-user_0006,acct_0006,owner,micro_business,Health & Wellness,2,uses_bookkeeper,0,Lite,medium,high,growth_insight,deep_workflow_user,0.99,True,2026-10-04,desktop,AU,Australia/Sydney,True
-user_0007,acct_0007,owner,micro_business,Creative & Marketing,2,uses_bookkeeper,89,Pro,high,medium,invoicing,late_bloomer,0.908,False,2019-04-30,desktop,AU,Australia/Sydney,False
-user_0008,acct_0008,owner,small_business,Other Services,8,intermediate,55,Lite,low,high,growth_insight,core_user_ai_skeptic,0.181,False,2022-02-06,desktop,AU,Australia/Sydney,False
-user_0009,acct_0009,owner,micro_business,Creative & Marketing,0,intermediate,24,Lite,low,high,reporting,core_user_ai_skeptic,0.132,False,2024-08-27,mobile,AU,Australia/Sydney,False
-user_0010,acct_0010,owner,sole_trader,Health & Wellness,0,uses_bookkeeper,0,Pro,medium,high,bas_compliance,shallow_repeat,0.893,True,2026-09-24,mobile,AU,Australia/Sydney,False
-user_0011,acct_0011,owner,growing_business,E-commerce,31,intermediate,45,Pro,medium,medium,bas_compliance,shallow_repeat,0.989,False,2022-12-29,mobile,AU,Australia/Sydney,False
-user_0012,acct_0012,owner,micro_business,Health & Wellness,0,intermediate,0,Pro,medium,low,bas_compliance,one_and_done,0.889,True,2026-09-26,mobile,AU,Australia/Sydney,False
-user_0013,acct_0013,owner,sole_trader,Professional Services,0,intermediate,90,Solo,medium,high,invoicing,discover_and_convert,0.95,False,2019-04-04,desktop,AU,Australia/Sydney,False
-user_0014,acct_0014,owner,accountant_managed,Other Services,10,intermediate,72,Pro,medium,low,bas_compliance,dormant_low_engagement,0.319,False,2020-09-24,desktop,AU,Australia/Sydney,False
-user_0015,acct_0015,owner,growing_business,Retail,10,novice,34,Pro,low,low,reconciliation,one_and_done,0.99,False,2023-11-17,desktop,AU,Australia/Sydney,False
-user_0016,acct_0016,owner,micro_business,Hospitality,2,intermediate,37,Lite,high,high,invoicing,discover_and_convert,0.937,False,2023-08-03,mobile,AU,Australia/Sydney,True
-user_0017,acct_0017,owner,micro_business,Real Estate,1,advanced,40,Solo,medium,medium,invoicing,discover_and_convert,0.868,False,2023-05-28,desktop,AU,Australia/Sydney,False
-user_0018,acct_0018,owner,small_business,Health & Wellness,8,novice,3,Pro,low,high,invoicing,core_user_ai_skeptic,0.084,False,2026-05-24,desktop,AU,Australia/Sydney,False
-user_0019,acct_0019,owner,micro_business,Professional Services,1,uses_bookkeeper,0,Pro,medium,medium,reporting,discover_and_convert,0.954,True,2026-09-16,mobile,AU,Australia/Sydney,False
-user_0020,acct_0020,owner,sole_trader,Retail,0,intermediate,33,Lite,high,high,reporting,deep_workflow_user,0.943,False,2023-12-21,desktop,AU,Australia/Sydney,False
-user_0021,acct_0021,owner,sole_trader,E-commerce,0,uses_bookkeeper,58,Lite,medium,medium,reporting,one_and_done,0.99,False,2021-11-25,desktop,AU,Australia/Sydney,False
-user_0022,acct_0022,owner,small_business,Real Estate,10,novice,35,Pro,low,low,payroll,dormant_low_engagement,0.316,False,2023-10-04,desktop,AU,Australia/Sydney,False
-user_0023,acct_0023,owner,sole_trader,Hospitality,0,novice,78,Lite,medium,high,growth_insight,deep_workflow_user,0.99,False,2020-03-29,desktop,AU,Australia/Sydney,True
-user_0024,acct_0024,owner,sole_trader,Creative & Marketing,0,uses_bookkeeper,77,Solo,low,high,bas_compliance,core_user_ai_skeptic,0.099,False,2020-04-22,desktop,AU,Australia/Sydney,False
-user_0025,acct_0025,owner,micro_business,Health & Wellness,1,novice,0,Pro,high,medium,growth_insight,late_bloomer,0.898,True,2026-09-13,desktop,AU,Australia/Sydney,False
-user_0026,acct_0026,owner,sole_trader,Health & Wellness,0,intermediate,0,Lite,medium,low,invoicing,shallow_repeat,0.946,True,2026-09-26,mobile,AU,Australia/Sydney,False
-user_0027,acct_0027,owner,sole_trader,Creative & Marketing,0,novice,5,Lite,low,medium,reporting,core_user_ai_skeptic,0.383,False,2026-04-10,desktop,AU,Australia/Sydney,True
-user_0028,acct_0028,owner,growing_business,Other Services,28,intermediate,24,Premier,high,medium,reconciliation,deep_workflow_user,0.896,False,2024-09-04,desktop,AU,Australia/Sydney,False
-user_0029,acct_0029,owner,sole_trader,Creative & Marketing,0,intermediate,0,Lite,medium,medium,invoicing,discover_and_convert,0.99,True,2026-09-14,desktop,AU,Australia/Sydney,True
-user_0030,acct_0030,owner,micro_business,Retail,0,intermediate,72,Lite,medium,medium,reconciliation,deep_workflow_user,0.931,False,2020-10-09,mobile,AU,Australia/Sydney,False
-user_0031,acct_0031,owner,micro_business,Hospitality,1,intermediate,0,Pro,medium,medium,bas_compliance,discover_and_convert,0.911,True,2026-11-03,desktop,AU,Australia/Sydney,True
-user_0032,acct_0032,owner,micro_business,Other Services,3,uses_bookkeeper,0,Lite,low,high,invoicing,core_user_ai_skeptic,0.063,True,2026-09-17,desktop,AU,Australia/Sydney,False
-user_0033,acct_0033,owner,accountant_managed,Professional Services,12,intermediate,92,Premier,low,medium,payroll,one_and_done,0.99,False,2019-02-13,desktop,AU,Australia/Sydney,False
-user_0034,acct_0034,owner,accountant_managed,Creative & Marketing,14,uses_bookkeeper,21,Pro,low,medium,cash_flow_visibility,one_and_done,0.942,False,2024-12-03,mobile,AU,Australia/Sydney,False
-user_0035,acct_0035,owner,sole_trader,Professional Services,0,intermediate,33,Solo,low,high,reporting,one_and_done,0.949,False,2023-12-10,desktop,AU,Australia/Sydney,False
-user_0036,acct_0036,owner,small_business,Professional Services,12,advanced,45,Lite,low,high,reporting,core_user_ai_skeptic,0.082,False,2022-11-30,desktop,AU,Australia/Sydney,False
-user_0037,acct_0037,owner,sole_trader,Retail,0,uses_bookkeeper,86,Lite,medium,medium,cash_flow_visibility,late_bloomer,0.867,False,2019-08-02,desktop,AU,Australia/Sydney,True
-user_0038,acct_0038,owner,sole_trader,Real Estate,0,intermediate,91,Solo,medium,high,invoicing,discover_and_convert,0.942,False,2019-03-13,desktop,AU,Australia/Sydney,False
-user_0039,acct_0039,owner,accountant_managed,Real Estate,15,uses_bookkeeper,50,Pro,high,high,payroll,late_bloomer,0.931,False,2022-07-20,desktop,AU,Australia/Sydney,False
-user_0040,acct_0040,owner,growing_business,Professional Services,35,novice,0,Pro,high,low,cash_flow_visibility,shallow_repeat,0.971,True,2026-11-03,desktop,AU,Australia/Sydney,False
-user_0041,acct_0041,owner,micro_business,Retail,0,novice,85,Lite,medium,low,reporting,one_and_done,0.914,False,2019-09-12,mobile,AU,Australia/Sydney,False
-user_0042,acct_0042,owner,small_business,Hospitality,5,intermediate,50,Lite,high,medium,reconciliation,discover_and_convert,0.875,False,2022-07-22,desktop,AU,Australia/Sydney,False
-user_0043,acct_0043,owner,sole_trader,Construction & Trades,0,advanced,0,Solo,medium,medium,invoicing,deep_workflow_user,0.951,True,2026-10-19,desktop,AU,Australia/Sydney,False
-user_0044,acct_0044,owner,accountant_managed,Real Estate,3,uses_bookkeeper,90,Premier,low,low,bas_compliance,dormant_low_engagement,0.263,False,2019-04-10,desktop,AU,Australia/Sydney,False
-user_0045,acct_0045,owner,sole_trader,Other Services,0,intermediate,33,Lite,medium,low,bas_compliance,shallow_repeat,0.99,False,2023-12-08,desktop,AU,Australia/Sydney,True
-user_0046,acct_0046,owner,accountant_managed,Professional Services,15,intermediate,20,Lite,low,low,invoicing,one_and_done,0.99,False,2025-01-10,mobile,AU,Australia/Sydney,False
-user_0047,acct_0047,owner,micro_business,E-commerce,1,intermediate,38,Pro,medium,high,reconciliation,discover_and_convert,0.916,False,2023-07-06,desktop,AU,Australia/Sydney,False
-user_0048,acct_0048,owner,accountant_managed,Health & Wellness,14,intermediate,51,Premier,low,high,reconciliation,core_user_ai_skeptic,0.291,False,2022-06-05,desktop,AU,Australia/Sydney,False
-user_0049,acct_0049,owner,micro_business,Other Services,3,advanced,4,Lite,low,high,reporting,core_user_ai_skeptic,0.153,False,2026-04-16,mobile,AU,Australia/Sydney,False
-user_0050,acct_0050,owner,micro_business,Retail,0,advanced,38,Lite,low,high,growth_insight,core_user_ai_skeptic,0.01,False,2023-07-03,desktop,AU,Australia/Sydney,True
-user_0051,acct_0051,owner,sole_trader,Real Estate,0,uses_bookkeeper,86,Solo,low,medium,growth_insight,core_user_ai_skeptic,0.24,False,2019-07-27,desktop,AU,Australia/Sydney,True
-user_0052,acct_0052,owner,sole_trader,Other Services,0,advanced,39,Solo,low,low,reporting,one_and_done,0.98,False,2023-06-17,mobile,AU,Australia/Sydney,True
-user_0053,acct_0053,owner,small_business,Professional Services,11,novice,36,Pro,high,high,growth_insight,deep_workflow_user,0.94,False,2023-08-30,mobile,AU,Australia/Sydney,False
-user_0054,acct_0054,owner,small_business,Hospitality,11,novice,0,Pro,high,high,reporting,discover_and_convert,0.99,True,2026-09-13,desktop,AU,Australia/Sydney,False
-user_0055,acct_0055,owner,micro_business,Health & Wellness,2,novice,73,Lite,medium,medium,invoicing,deep_workflow_user,0.88,False,2020-08-30,desktop,AU,Australia/Sydney,False
-user_0056,acct_0056,owner,micro_business,Health & Wellness,0,advanced,49,Lite,medium,medium,reporting,shallow_repeat,0.99,False,2022-08-28,desktop,AU,Australia/Sydney,False
-user_0057,acct_0057,owner,small_business,Hospitality,5,intermediate,83,Lite,high,high,invoicing,late_bloomer,0.99,False,2019-10-20,desktop,AU,Australia/Sydney,False
-user_0058,acct_0058,owner,sole_trader,Creative & Marketing,0,uses_bookkeeper,14,Lite,low,medium,growth_insight,one_and_done,0.99,False,2025-07-09,tablet,AU,Australia/Sydney,False
-user_0059,acct_0059,owner,micro_business,Construction & Trades,2,advanced,0,Lite,low,high,invoicing,core_user_ai_skeptic,0.169,True,2026-10-16,mobile,AU,Australia/Sydney,True
-user_0060,acct_0060,owner,accountant_managed,Other Services,9,intermediate,29,Lite,low,low,reporting,dormant_low_engagement,0.166,False,2024-04-08,desktop,AU,Australia/Sydney,False
-user_0061,acct_0061,owner,accountant_managed,Hospitality,4,intermediate,0,Premier,medium,medium,invoicing,deep_workflow_user,0.99,True,2026-10-20,desktop,AU,Australia/Sydney,False
-user_0062,acct_0062,owner,sole_trader,Hospitality,0,uses_bookkeeper,83,Lite,low,low,bas_compliance,dormant_low_engagement,0.209,False,2019-10-27,mobile,AU,Australia/Sydney,True
-user_0063,acct_0063,owner,micro_business,Professional Services,1,intermediate,72,Pro,high,medium,growth_insight,deep_workflow_user,0.99,False,2020-10-04,desktop,AU,Australia/Sydney,False
-user_0064,acct_0064,owner,growing_business,Other Services,11,novice,18,Premier,medium,medium,invoicing,shallow_repeat,0.99,False,2025-03-01,desktop,AU,Australia/Sydney,False
-user_0065,acct_0065,owner,micro_business,Health & Wellness,2,intermediate,32,Solo,low,low,reporting,one_and_done,0.92,False,2024-01-05,desktop,AU,Australia/Sydney,False
-user_0066,acct_0066,owner,small_business,Health & Wellness,9,intermediate,77,Lite,medium,high,reporting,late_bloomer,0.966,False,2020-05-10,mobile,AU,Australia/Sydney,False
-user_0067,acct_0067,owner,micro_business,Retail,1,intermediate,68,Solo,medium,low,cash_flow_visibility,one_and_done,0.99,False,2021-01-29,desktop,AU,Australia/Sydney,False
-user_0068,acct_0068,owner,growing_business,Other Services,16,intermediate,12,Pro,medium,medium,reporting,deep_workflow_user,0.92,False,2025-09-04,desktop,AU,Australia/Sydney,False
-user_0069,acct_0069,owner,micro_business,Retail,1,intermediate,50,Pro,medium,medium,invoicing,shallow_repeat,0.979,False,2022-07-13,desktop,AU,Australia/Sydney,False
-user_0070,acct_0070,owner,small_business,Creative & Marketing,8,intermediate,29,Pro,medium,medium,cash_flow_visibility,discover_and_convert,0.937,False,2024-04-09,desktop,AU,Australia/Sydney,False
-user_0071,acct_0071,owner,small_business,Professional Services,4,intermediate,42,Premier,medium,high,reporting,shallow_repeat,0.99,False,2023-03-16,mobile,AU,Australia/Sydney,False
-user_0072,acct_0072,owner,sole_trader,Creative & Marketing,0,advanced,14,Lite,high,high,reporting,deep_workflow_user,0.968,False,2025-06-23,tablet,AU,Australia/Sydney,False
-user_0073,acct_0073,owner,small_business,Professional Services,3,uses_bookkeeper,54,Pro,medium,low,reporting,dormant_low_engagement,0.305,False,2022-03-23,desktop,AU,Australia/Sydney,False
-user_0074,acct_0074,owner,sole_trader,Real Estate,0,novice,0,Solo,medium,medium,invoicing,shallow_repeat,0.988,True,2026-10-11,desktop,AU,Australia/Sydney,False
-user_0075,acct_0075,owner,micro_business,Health & Wellness,1,novice,37,Pro,medium,medium,growth_insight,shallow_repeat,0.99,False,2023-08-08,desktop,AU,Australia/Sydney,True
-user_0076,acct_0076,owner,small_business,E-commerce,3,novice,90,Pro,low,medium,bas_compliance,one_and_done,0.862,False,2019-04-11,desktop,AU,Australia/Sydney,False
-user_0077,acct_0077,owner,sole_trader,Other Services,0,advanced,20,Solo,medium,high,invoicing,deep_workflow_user,0.99,False,2024-12-30,desktop,AU,Australia/Sydney,False
-user_0078,acct_0078,owner,micro_business,Retail,2,intermediate,41,Solo,medium,low,invoicing,dormant_low_engagement,0.297,False,2023-04-05,desktop,AU,Australia/Sydney,False
-user_0079,acct_0079,owner,accountant_managed,Health & Wellness,13,novice,0,Lite,medium,medium,cash_flow_visibility,shallow_repeat,0.928,True,2026-09-14,desktop,AU,Australia/Sydney,False
-user_0080,acct_0080,owner,micro_business,Creative & Marketing,0,advanced,16,Lite,low,low,cash_flow_visibility,dormant_low_engagement,0.275,False,2025-05-08,desktop,AU,Australia/Sydney,True
-user_0081,acct_0081,owner,small_business,Health & Wellness,8,novice,0,Lite,high,high,growth_insight,discover_and_convert,0.968,True,2026-09-09,desktop,AU,Australia/Sydney,False
-user_0082,acct_0082,owner,accountant_managed,Other Services,6,intermediate,24,Pro,high,medium,growth_insight,shallow_repeat,0.99,False,2024-09-15,desktop,AU,Australia/Sydney,False
-user_0083,acct_0083,owner,micro_business,Hospitality,2,advanced,52,Pro,medium,medium,invoicing,discover_and_convert,0.99,False,2022-05-06,desktop,AU,Australia/Sydney,False
-user_0084,acct_0084,owner,small_business,Hospitality,6,novice,16,Pro,medium,high,reconciliation,late_bloomer,0.88,False,2025-05-05,desktop,AU,Australia/Sydney,False
-user_0085,acct_0085,owner,small_business,Creative & Marketing,6,intermediate,48,Pro,medium,high,cash_flow_visibility,deep_workflow_user,0.911,False,2022-09-28,desktop,AU,Australia/Sydney,False
-user_0086,acct_0086,owner,sole_trader,E-commerce,0,novice,44,Lite,low,high,reporting,core_user_ai_skeptic,0.109,False,2023-01-04,desktop,AU,Australia/Sydney,False
-user_0087,acct_0087,owner,small_business,Health & Wellness,2,intermediate,0,Pro,medium,low,bas_compliance,shallow_repeat,0.99,True,2026-10-31,mobile,AU,Australia/Sydney,False
-user_0088,acct_0088,owner,sole_trader,Creative & Marketing,0,intermediate,24,Solo,medium,medium,reporting,shallow_repeat,0.99,False,2024-08-26,desktop,AU,Australia/Sydney,False
-user_0089,acct_0089,owner,sole_trader,Real Estate,0,intermediate,83,Lite,high,medium,reconciliation,discover_and_convert,0.99,False,2019-10-27,desktop,AU,Australia/Sydney,True
-user_0090,acct_0090,owner,small_business,Hospitality,12,novice,0,Pro,medium,medium,bas_compliance,discover_and_convert,0.99,True,2026-10-11,mobile,AU,Australia/Sydney,False
-user_0091,acct_0068,bookkeeper,growing_business,Other Services,16,advanced,12,Pro,low,high,reporting,core_user_ai_skeptic,0.063,False,2025-09-04,desktop,AU,Australia/Sydney,False
-user_0092,acct_0009,bookkeeper,micro_business,Creative & Marketing,0,advanced,24,Lite,medium,medium,reporting,shallow_repeat,0.763,False,2024-08-27,desktop,AU,Australia/Sydney,False
-user_0093,acct_0041,bookkeeper,micro_business,Retail,0,advanced,85,Lite,low,high,reporting,core_user_ai_skeptic,0.088,False,2019-09-12,desktop,AU,Australia/Sydney,False
-user_0094,acct_0034,bookkeeper,accountant_managed,Creative & Marketing,14,advanced,21,Pro,high,medium,reporting,shallow_repeat,0.99,False,2024-12-03,mobile,AU,Australia/Sydney,False
-user_0095,acct_0030,bookkeeper,micro_business,Retail,0,advanced,72,Lite,medium,medium,reporting,shallow_repeat,0.99,False,2020-10-09,desktop,AU,Australia/Sydney,False
-user_0096,acct_0037,bookkeeper,sole_trader,Retail,0,advanced,86,Lite,high,high,reporting,deep_workflow_user,0.95,False,2019-08-02,desktop,AU,Australia/Sydney,False
-user_0097,acct_0002,bookkeeper,small_business,Other Services,8,advanced,50,Lite,high,medium,reporting,shallow_repeat,0.99,False,2022-07-24,desktop,AU,Australia/Sydney,False
-user_0098,acct_0082,bookkeeper,accountant_managed,Other Services,6,advanced,24,Pro,low,high,reporting,core_user_ai_skeptic,0.019,False,2024-09-15,desktop,AU,Australia/Sydney,False
-user_0099,acct_0033,bookkeeper,accountant_managed,Professional Services,12,advanced,92,Premier,medium,high,reporting,deep_workflow_user,0.99,False,2019-02-13,desktop,AU,Australia/Sydney,False
-user_0100,acct_0014,bookkeeper,accountant_managed,Other Services,10,advanced,72,Pro,high,high,reporting,deep_workflow_user,0.99,False,2020-09-24,mobile,AU,Australia/Sydney,False
+user_0001,acct_0001,owner,small_business,Retail,5,intermediate,12,Pro,medium,low,bas_compliance,one_and_done,0.915,False,2025-08-26,desktop,AU,Australia/Sydney,False
+user_0002,acct_0002,owner,small_business,Other Services,8,advanced,50,Lite,high,medium,invoicing,late_bloomer,0.983,False,2022-07-25,desktop,AU,Australia/Sydney,False
+user_0003,acct_0003,owner,sole_trader,Professional Services,0,novice,8,Solo,low,high,invoicing,one_and_done,0.955,False,2026-01-02,desktop,AU,Australia/Sydney,True
+user_0004,acct_0004,owner,sole_trader,Other Services,0,intermediate,0,Solo,medium,high,reconciliation,discover_and_convert,0.799,True,2026-09-18,desktop,AU,Australia/Sydney,False
+user_0005,acct_0005,owner,sole_trader,Retail,0,advanced,79,Lite,high,low,cash_flow_visibility,shallow_repeat,0.982,False,2020-02-21,desktop,AU,Australia/Sydney,False
+user_0006,acct_0006,owner,micro_business,Health & Wellness,2,uses_bookkeeper,0,Lite,medium,high,growth_insight,deep_workflow_user,0.99,True,2026-10-05,desktop,AU,Australia/Sydney,True
+user_0007,acct_0007,owner,micro_business,Creative & Marketing,2,uses_bookkeeper,89,Pro,high,medium,invoicing,late_bloomer,0.908,False,2019-05-01,desktop,AU,Australia/Sydney,False
+user_0008,acct_0008,owner,small_business,Other Services,8,intermediate,55,Lite,low,high,growth_insight,core_user_ai_skeptic,0.181,False,2022-02-07,desktop,AU,Australia/Sydney,False
+user_0009,acct_0009,owner,micro_business,Creative & Marketing,0,intermediate,24,Lite,low,high,reporting,core_user_ai_skeptic,0.132,False,2024-08-28,mobile,AU,Australia/Sydney,False
+user_0010,acct_0010,owner,sole_trader,Health & Wellness,0,uses_bookkeeper,0,Pro,medium,high,bas_compliance,shallow_repeat,0.893,True,2026-09-25,mobile,AU,Australia/Sydney,False
+user_0011,acct_0011,owner,growing_business,E-commerce,31,intermediate,45,Pro,medium,medium,bas_compliance,shallow_repeat,0.989,False,2022-12-30,mobile,AU,Australia/Sydney,False
+user_0012,acct_0012,owner,micro_business,Health & Wellness,0,intermediate,0,Pro,medium,low,bas_compliance,one_and_done,0.889,True,2026-09-27,mobile,AU,Australia/Sydney,False
+user_0013,acct_0013,owner,sole_trader,Professional Services,0,intermediate,90,Solo,medium,high,invoicing,discover_and_convert,0.95,False,2019-04-05,desktop,AU,Australia/Sydney,False
+user_0014,acct_0014,owner,accountant_managed,Other Services,10,intermediate,72,Pro,medium,low,bas_compliance,dormant_low_engagement,0.319,False,2020-09-25,desktop,AU,Australia/Sydney,False
+user_0015,acct_0015,owner,growing_business,Retail,10,novice,34,Pro,low,low,reconciliation,one_and_done,0.99,False,2023-11-18,desktop,AU,Australia/Sydney,False
+user_0016,acct_0016,owner,micro_business,Hospitality,2,intermediate,37,Lite,high,high,invoicing,discover_and_convert,0.937,False,2023-08-04,mobile,AU,Australia/Sydney,True
+user_0017,acct_0017,owner,micro_business,Real Estate,1,advanced,40,Solo,medium,medium,invoicing,discover_and_convert,0.868,False,2023-05-29,desktop,AU,Australia/Sydney,False
+user_0018,acct_0018,owner,small_business,Health & Wellness,8,novice,3,Pro,low,high,invoicing,core_user_ai_skeptic,0.084,False,2026-05-25,desktop,AU,Australia/Sydney,False
+user_0019,acct_0019,owner,micro_business,Professional Services,1,uses_bookkeeper,0,Pro,medium,medium,reporting,discover_and_convert,0.954,True,2026-09-17,mobile,AU,Australia/Sydney,False
+user_0020,acct_0020,owner,sole_trader,Retail,0,intermediate,33,Lite,high,high,reporting,deep_workflow_user,0.943,False,2023-12-22,desktop,AU,Australia/Sydney,False
+user_0021,acct_0021,owner,sole_trader,E-commerce,0,uses_bookkeeper,58,Lite,medium,medium,reporting,one_and_done,0.99,False,2021-11-26,desktop,AU,Australia/Sydney,False
+user_0022,acct_0022,owner,small_business,Real Estate,10,novice,35,Pro,low,low,payroll,dormant_low_engagement,0.316,False,2023-10-05,desktop,AU,Australia/Sydney,False
+user_0023,acct_0023,owner,sole_trader,Hospitality,0,novice,78,Lite,medium,high,growth_insight,deep_workflow_user,0.99,False,2020-03-30,desktop,AU,Australia/Sydney,True
+user_0024,acct_0024,owner,sole_trader,Creative & Marketing,0,uses_bookkeeper,77,Solo,low,high,bas_compliance,core_user_ai_skeptic,0.099,False,2020-04-23,desktop,AU,Australia/Sydney,False
+user_0025,acct_0025,owner,micro_business,Health & Wellness,1,novice,0,Pro,high,medium,growth_insight,late_bloomer,0.898,True,2026-09-14,desktop,AU,Australia/Sydney,False
+user_0026,acct_0026,owner,sole_trader,Health & Wellness,0,intermediate,0,Lite,medium,low,invoicing,shallow_repeat,0.946,True,2026-09-27,mobile,AU,Australia/Sydney,False
+user_0027,acct_0027,owner,sole_trader,Creative & Marketing,0,novice,5,Lite,low,medium,reporting,core_user_ai_skeptic,0.383,False,2026-04-11,desktop,AU,Australia/Sydney,True
+user_0028,acct_0028,owner,growing_business,Other Services,28,intermediate,24,Premier,high,medium,reconciliation,deep_workflow_user,0.896,False,2024-09-05,desktop,AU,Australia/Sydney,False
+user_0029,acct_0029,owner,sole_trader,Creative & Marketing,0,intermediate,0,Lite,medium,medium,invoicing,discover_and_convert,0.99,True,2026-09-15,desktop,AU,Australia/Sydney,True
+user_0030,acct_0030,owner,micro_business,Retail,0,intermediate,72,Lite,medium,medium,reconciliation,deep_workflow_user,0.931,False,2020-10-10,mobile,AU,Australia/Sydney,False
+user_0031,acct_0031,owner,micro_business,Hospitality,1,intermediate,0,Pro,medium,medium,bas_compliance,discover_and_convert,0.911,True,2026-11-04,desktop,AU,Australia/Sydney,True
+user_0032,acct_0032,owner,micro_business,Other Services,3,uses_bookkeeper,0,Lite,low,high,invoicing,core_user_ai_skeptic,0.063,True,2026-09-18,desktop,AU,Australia/Sydney,False
+user_0033,acct_0033,owner,accountant_managed,Professional Services,12,intermediate,92,Premier,low,medium,payroll,one_and_done,0.99,False,2019-02-14,desktop,AU,Australia/Sydney,False
+user_0034,acct_0034,owner,accountant_managed,Creative & Marketing,14,uses_bookkeeper,21,Pro,low,medium,cash_flow_visibility,one_and_done,0.942,False,2024-12-04,mobile,AU,Australia/Sydney,False
+user_0035,acct_0035,owner,sole_trader,Professional Services,0,intermediate,33,Solo,low,high,reporting,one_and_done,0.949,False,2023-12-11,desktop,AU,Australia/Sydney,False
+user_0036,acct_0036,owner,small_business,Professional Services,12,advanced,45,Lite,low,high,reporting,core_user_ai_skeptic,0.082,False,2022-12-01,desktop,AU,Australia/Sydney,False
+user_0037,acct_0037,owner,sole_trader,Retail,0,uses_bookkeeper,86,Lite,medium,medium,cash_flow_visibility,late_bloomer,0.867,False,2019-08-03,desktop,AU,Australia/Sydney,True
+user_0038,acct_0038,owner,sole_trader,Real Estate,0,intermediate,91,Solo,medium,high,invoicing,discover_and_convert,0.942,False,2019-03-14,desktop,AU,Australia/Sydney,False
+user_0039,acct_0039,owner,accountant_managed,Real Estate,15,uses_bookkeeper,50,Pro,high,high,payroll,late_bloomer,0.931,False,2022-07-21,desktop,AU,Australia/Sydney,False
+user_0040,acct_0040,owner,growing_business,Professional Services,35,novice,0,Pro,high,low,cash_flow_visibility,shallow_repeat,0.971,True,2026-11-04,desktop,AU,Australia/Sydney,False
+user_0041,acct_0041,owner,micro_business,Retail,0,novice,85,Lite,medium,low,reporting,one_and_done,0.914,False,2019-09-13,mobile,AU,Australia/Sydney,False
+user_0042,acct_0042,owner,small_business,Hospitality,5,intermediate,50,Lite,high,medium,reconciliation,discover_and_convert,0.875,False,2022-07-23,desktop,AU,Australia/Sydney,False
+user_0043,acct_0043,owner,sole_trader,Construction & Trades,0,advanced,0,Solo,medium,medium,invoicing,deep_workflow_user,0.951,True,2026-10-20,desktop,AU,Australia/Sydney,False
+user_0044,acct_0044,owner,accountant_managed,Real Estate,3,uses_bookkeeper,90,Premier,low,low,bas_compliance,dormant_low_engagement,0.263,False,2019-04-11,desktop,AU,Australia/Sydney,False
+user_0045,acct_0045,owner,sole_trader,Other Services,0,intermediate,33,Lite,medium,low,bas_compliance,shallow_repeat,0.99,False,2023-12-09,desktop,AU,Australia/Sydney,True
+user_0046,acct_0046,owner,accountant_managed,Professional Services,15,intermediate,20,Lite,low,low,invoicing,one_and_done,0.99,False,2025-01-11,mobile,AU,Australia/Sydney,False
+user_0047,acct_0047,owner,micro_business,E-commerce,1,intermediate,38,Pro,medium,high,reconciliation,discover_and_convert,0.916,False,2023-07-07,desktop,AU,Australia/Sydney,False
+user_0048,acct_0048,owner,accountant_managed,Health & Wellness,14,intermediate,51,Premier,low,high,reconciliation,core_user_ai_skeptic,0.291,False,2022-06-06,desktop,AU,Australia/Sydney,False
+user_0049,acct_0049,owner,micro_business,Other Services,3,advanced,4,Lite,low,high,reporting,core_user_ai_skeptic,0.153,False,2026-04-17,mobile,AU,Australia/Sydney,False
+user_0050,acct_0050,owner,micro_business,Retail,0,advanced,38,Lite,low,high,growth_insight,core_user_ai_skeptic,0.01,False,2023-07-04,desktop,AU,Australia/Sydney,True
+user_0051,acct_0051,owner,sole_trader,Real Estate,0,uses_bookkeeper,86,Solo,low,medium,growth_insight,core_user_ai_skeptic,0.24,False,2019-07-28,desktop,AU,Australia/Sydney,True
+user_0052,acct_0052,owner,sole_trader,Other Services,0,advanced,39,Solo,low,low,reporting,one_and_done,0.98,False,2023-06-18,mobile,AU,Australia/Sydney,True
+user_0053,acct_0053,owner,small_business,Professional Services,11,novice,36,Pro,high,high,growth_insight,deep_workflow_user,0.94,False,2023-08-31,mobile,AU,Australia/Sydney,False
+user_0054,acct_0054,owner,small_business,Hospitality,11,novice,0,Pro,high,high,reporting,discover_and_convert,0.99,True,2026-09-14,desktop,AU,Australia/Sydney,False
+user_0055,acct_0055,owner,micro_business,Health & Wellness,2,novice,73,Lite,medium,medium,invoicing,deep_workflow_user,0.88,False,2020-08-31,desktop,AU,Australia/Sydney,False
+user_0056,acct_0056,owner,micro_business,Health & Wellness,0,advanced,49,Lite,medium,medium,reporting,shallow_repeat,0.99,False,2022-08-29,desktop,AU,Australia/Sydney,False
+user_0057,acct_0057,owner,small_business,Hospitality,5,intermediate,83,Lite,high,high,invoicing,late_bloomer,0.99,False,2019-10-21,desktop,AU,Australia/Sydney,False
+user_0058,acct_0058,owner,sole_trader,Creative & Marketing,0,uses_bookkeeper,14,Lite,low,medium,growth_insight,one_and_done,0.99,False,2025-07-10,tablet,AU,Australia/Sydney,False
+user_0059,acct_0059,owner,micro_business,Construction & Trades,2,advanced,0,Lite,low,high,invoicing,core_user_ai_skeptic,0.169,True,2026-10-17,mobile,AU,Australia/Sydney,True
+user_0060,acct_0060,owner,accountant_managed,Other Services,9,intermediate,29,Lite,low,low,reporting,dormant_low_engagement,0.166,False,2024-04-09,desktop,AU,Australia/Sydney,False
+user_0061,acct_0061,owner,accountant_managed,Hospitality,4,intermediate,0,Premier,medium,medium,invoicing,deep_workflow_user,0.99,True,2026-10-21,desktop,AU,Australia/Sydney,False
+user_0062,acct_0062,owner,sole_trader,Hospitality,0,uses_bookkeeper,83,Lite,low,low,bas_compliance,dormant_low_engagement,0.209,False,2019-10-28,mobile,AU,Australia/Sydney,True
+user_0063,acct_0063,owner,micro_business,Professional Services,1,intermediate,72,Pro,high,medium,growth_insight,deep_workflow_user,0.99,False,2020-10-05,desktop,AU,Australia/Sydney,False
+user_0064,acct_0064,owner,growing_business,Other Services,11,novice,18,Premier,medium,medium,invoicing,shallow_repeat,0.99,False,2025-03-02,desktop,AU,Australia/Sydney,False
+user_0065,acct_0065,owner,micro_business,Health & Wellness,2,intermediate,32,Solo,low,low,reporting,one_and_done,0.92,False,2024-01-06,desktop,AU,Australia/Sydney,False
+user_0066,acct_0066,owner,small_business,Health & Wellness,9,intermediate,77,Lite,medium,high,reporting,late_bloomer,0.966,False,2020-05-11,mobile,AU,Australia/Sydney,False
+user_0067,acct_0067,owner,micro_business,Retail,1,intermediate,68,Solo,medium,low,cash_flow_visibility,one_and_done,0.99,False,2021-01-30,desktop,AU,Australia/Sydney,False
+user_0068,acct_0068,owner,growing_business,Other Services,16,intermediate,12,Pro,medium,medium,reporting,deep_workflow_user,0.92,False,2025-09-05,desktop,AU,Australia/Sydney,False
+user_0069,acct_0069,owner,micro_business,Retail,1,intermediate,50,Pro,medium,medium,invoicing,shallow_repeat,0.979,False,2022-07-14,desktop,AU,Australia/Sydney,False
+user_0070,acct_0070,owner,small_business,Creative & Marketing,8,intermediate,29,Pro,medium,medium,cash_flow_visibility,discover_and_convert,0.937,False,2024-04-10,desktop,AU,Australia/Sydney,False
+user_0071,acct_0071,owner,small_business,Professional Services,4,intermediate,42,Premier,medium,high,reporting,shallow_repeat,0.99,False,2023-03-17,mobile,AU,Australia/Sydney,False
+user_0072,acct_0072,owner,sole_trader,Creative & Marketing,0,advanced,14,Lite,high,high,reporting,deep_workflow_user,0.968,False,2025-06-24,tablet,AU,Australia/Sydney,False
+user_0073,acct_0073,owner,small_business,Professional Services,3,uses_bookkeeper,54,Pro,medium,low,reporting,dormant_low_engagement,0.305,False,2022-03-24,desktop,AU,Australia/Sydney,False
+user_0074,acct_0074,owner,sole_trader,Real Estate,0,novice,0,Solo,medium,medium,invoicing,shallow_repeat,0.988,True,2026-10-12,desktop,AU,Australia/Sydney,False
+user_0075,acct_0075,owner,micro_business,Health & Wellness,1,novice,37,Pro,medium,medium,growth_insight,shallow_repeat,0.99,False,2023-08-09,desktop,AU,Australia/Sydney,True
+user_0076,acct_0076,owner,small_business,E-commerce,3,novice,90,Pro,low,medium,bas_compliance,one_and_done,0.862,False,2019-04-12,desktop,AU,Australia/Sydney,False
+user_0077,acct_0077,owner,sole_trader,Other Services,0,advanced,20,Solo,medium,high,invoicing,deep_workflow_user,0.99,False,2024-12-31,desktop,AU,Australia/Sydney,False
+user_0078,acct_0078,owner,micro_business,Retail,2,intermediate,41,Solo,medium,low,invoicing,dormant_low_engagement,0.297,False,2023-04-06,desktop,AU,Australia/Sydney,False
+user_0079,acct_0079,owner,accountant_managed,Health & Wellness,13,novice,0,Lite,medium,medium,cash_flow_visibility,shallow_repeat,0.928,True,2026-09-15,desktop,AU,Australia/Sydney,False
+user_0080,acct_0080,owner,micro_business,Creative & Marketing,0,advanced,16,Lite,low,low,cash_flow_visibility,dormant_low_engagement,0.275,False,2025-05-09,desktop,AU,Australia/Sydney,True
+user_0081,acct_0081,owner,small_business,Health & Wellness,8,novice,0,Lite,high,high,growth_insight,discover_and_convert,0.968,True,2026-09-10,desktop,AU,Australia/Sydney,False
+user_0082,acct_0082,owner,accountant_managed,Other Services,6,intermediate,24,Pro,high,medium,growth_insight,shallow_repeat,0.99,False,2024-09-16,desktop,AU,Australia/Sydney,False
+user_0083,acct_0083,owner,micro_business,Hospitality,2,advanced,52,Pro,medium,medium,invoicing,discover_and_convert,0.99,False,2022-05-07,desktop,AU,Australia/Sydney,False
+user_0084,acct_0084,owner,small_business,Hospitality,6,novice,16,Pro,medium,high,reconciliation,late_bloomer,0.88,False,2025-05-06,desktop,AU,Australia/Sydney,False
+user_0085,acct_0085,owner,small_business,Creative & Marketing,6,intermediate,48,Pro,medium,high,cash_flow_visibility,deep_workflow_user,0.911,False,2022-09-29,desktop,AU,Australia/Sydney,False
+user_0086,acct_0086,owner,sole_trader,E-commerce,0,novice,44,Lite,low,high,reporting,core_user_ai_skeptic,0.109,False,2023-01-05,desktop,AU,Australia/Sydney,False
+user_0087,acct_0087,owner,small_business,Health & Wellness,2,intermediate,0,Pro,medium,low,bas_compliance,shallow_repeat,0.99,True,2026-11-01,mobile,AU,Australia/Sydney,False
+user_0088,acct_0088,owner,sole_trader,Creative & Marketing,0,intermediate,24,Solo,medium,medium,reporting,shallow_repeat,0.99,False,2024-08-27,desktop,AU,Australia/Sydney,False
+user_0089,acct_0089,owner,sole_trader,Real Estate,0,intermediate,83,Lite,high,medium,reconciliation,discover_and_convert,0.99,False,2019-10-28,desktop,AU,Australia/Sydney,True
+user_0090,acct_0090,owner,small_business,Hospitality,12,novice,0,Pro,medium,medium,bas_compliance,discover_and_convert,0.99,True,2026-10-12,mobile,AU,Australia/Sydney,False
+user_0091,acct_0068,bookkeeper,growing_business,Other Services,16,advanced,12,Pro,low,high,reporting,core_user_ai_skeptic,0.063,False,2025-09-05,desktop,AU,Australia/Sydney,False
+user_0092,acct_0009,bookkeeper,micro_business,Creative & Marketing,0,advanced,24,Lite,medium,medium,reporting,shallow_repeat,0.763,False,2024-08-28,desktop,AU,Australia/Sydney,False
+user_0093,acct_0041,bookkeeper,micro_business,Retail,0,advanced,85,Lite,low,high,reporting,core_user_ai_skeptic,0.088,False,2019-09-13,desktop,AU,Australia/Sydney,False
+user_0094,acct_0034,bookkeeper,accountant_managed,Creative & Marketing,14,advanced,21,Pro,high,medium,reporting,shallow_repeat,0.99,False,2024-12-04,mobile,AU,Australia/Sydney,False
+user_0095,acct_0030,bookkeeper,micro_business,Retail,0,advanced,72,Lite,medium,medium,reporting,shallow_repeat,0.99,False,2020-10-10,desktop,AU,Australia/Sydney,False
+user_0096,acct_0037,bookkeeper,sole_trader,Retail,0,advanced,86,Lite,high,high,reporting,deep_workflow_user,0.95,False,2019-08-03,desktop,AU,Australia/Sydney,False
+user_0097,acct_0002,bookkeeper,small_business,Other Services,8,advanced,50,Lite,high,medium,reporting,shallow_repeat,0.99,False,2022-07-25,desktop,AU,Australia/Sydney,False
+user_0098,acct_0082,bookkeeper,accountant_managed,Other Services,6,advanced,24,Pro,low,high,reporting,core_user_ai_skeptic,0.019,False,2024-09-16,desktop,AU,Australia/Sydney,False
+user_0099,acct_0033,bookkeeper,accountant_managed,Professional Services,12,advanced,92,Premier,medium,high,reporting,deep_workflow_user,0.99,False,2019-02-14,desktop,AU,Australia/Sydney,False
+user_0100,acct_0014,bookkeeper,accountant_managed,Other Services,10,advanced,72,Pro,high,high,reporting,deep_workflow_user,0.99,False,2020-09-25,mobile,AU,Australia/Sydney,False

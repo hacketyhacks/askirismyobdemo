@@ -15,13 +15,17 @@ IMPORTANT CAVEATS (undocumented / inherent to this being a historical backfill):
   the 30-minute session-idle clock or Agent Analytics' session-record generation.
   We send an explicit "[Agent] Session End" event per conversation specifically to
   avoid relying on that idle timer.
-- This dataset has no raw conversation text (by design — see docs/01_research_summary.md
-  on what's fabricated vs. real). The required `$llm_message` field is therefore a
-  clearly-labeled synthetic placeholder built from structured fields (category,
-  intent, confidence, etc.), not real transcript text. LLM-as-judge evaluators you
-  configure in Amplitude will be judging that placeholder text, not a real
-  conversation — fine for exploring the Monitor/Sessions/Evaluators UI, but say so
-  if you show this to anyone as a "quality" result.
+- This dataset's conversation text (ask_iris_events.csv's query_text/response_text
+  columns, used below for `$llm_message`) is fabricated, not a real MYOB transcript
+  -- MYOB has not published real Ask Iris conversations. It's grounded in two
+  things: the verified facts in docs/01_research_summary.md about what Ask Iris
+  actually answers, and a hands-on session actually using Ask Iris in a live MYOB
+  Business file (see research summary section 2.2) to capture its real response
+  style, refusal wording, and report/help-article link patterns. So it reads like
+  Ask Iris, but it is still synthetic -- LLM-as-judge evaluators you configure in
+  Amplitude will be judging fabricated text, not a real conversation. Fine for
+  exploring the Monitor/Sessions/Evaluators UI; say so if you show this to anyone
+  as a "quality" result.
 - Evaluators do not score retroactively/automatically — after this backfill, go to
   Agent Analytics -> Evaluators -> Runs and trigger a run against the uploaded
   sessions.
@@ -75,12 +79,19 @@ def chunked(seq, size):
 
 
 def synthetic_user_text(row):
-    return (f"[SIMULATED - no real transcript] User query — category: {row.get('query_category', 'unknown')}, "
+    text = row.get("query_text")
+    if text:
+        return text
+    # Fallback for any row generated before query_text existed in the CSV.
+    return (f"[SIMULATED - no transcript text] User query — category: {row.get('query_category', 'unknown')}, "
             f"intent: {row.get('query_intent', 'unknown')}, complexity: {row.get('query_complexity', 'unknown')}")
 
 
 def synthetic_response_text(row):
-    return (f"[SIMULATED - no real transcript] Response — category: {row.get('query_category', 'unknown')}, "
+    text = row.get("response_text")
+    if text:
+        return text
+    return (f"[SIMULATED - no transcript text] Response — category: {row.get('query_category', 'unknown')}, "
             f"confidence: {row.get('response_confidence', 'unknown')}, status: {row.get('response_status', 'unknown')}")
 
 

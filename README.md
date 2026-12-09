@@ -45,9 +45,15 @@ is designed to surface.
 ```sh
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r scripts/requirements.txt
-python scripts/generate_dataset.py     # writes data/*.csv (seeded — reproducible)
+python scripts/generate_dataset.py     # writes data/*.csv (seeded — reproducible for a given window)
 python scripts/validate_dataset.py     # 30 automated QA checks, exits non-zero on failure
 ```
+
+The 90-day window defaults to ending **yesterday** (so re-running today shifts it forward a day),
+specifically so Amplitude Agent Analytics' 14-day Sessions lookback (on entry-level plans) always
+has recent data to show. Pass `--end-date YYYY-MM-DD` to both scripts to pin a specific window
+instead (byte-for-byte reproducible for that date) — the same date must be passed to both, since
+`validate_dataset.py` checks timestamps against the same window `generate_dataset.py` used.
 
 ### Files produced in `data/`
 

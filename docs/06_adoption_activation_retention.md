@@ -50,7 +50,8 @@ D1 / D7 / D14 / D30 / D60 / D90, each computed from the actual gap between `firs
 the user's next Ask Iris session, **not** an assigned probability — so retention is a real,
 re-derivable property of the timestamps, not a label. Each window carries a matching
 `d{n}_censored` flag: if `first_query_date + n days` falls after the observation window's end
-(2026-12-07), that user-window is marked censored rather than "not retained," per the brief's
+(yesterday, by default — see [docs/08_qa_validation.md](08_qa_validation.md) on the dynamic date
+window), that user-window is marked censored rather than "not retained," per the brief's
 requirement to handle right-censoring correctly (this mainly affects D30/D60/D90 for the
 `late_bloomer` archetype and anyone who discovered Ask Iris in the last ~1–3 months of the
 window).

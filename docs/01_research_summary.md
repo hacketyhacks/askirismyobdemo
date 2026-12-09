@@ -107,6 +107,56 @@ product.** This is the same shape already used in this repo's stand-in server
 also how §9 (Ask Iris's impact on broader MYOB engagement) is made measurable without inventing
 agentic execution MYOB doesn't currently have.
 
+## 2.2 Hands-on verification (live product, logged into a real MYOB Business file, 9 Dec 2026)
+
+Everything above came from public pages. This section is different: it's from actually using Ask
+Iris in a live MYOB Business file (read-only questions only — no data was changed), to ground the
+simulated conversation text in real response style rather than guesswork. Eight representative
+questions were asked, spanning the categories this simulation models.
+
+**Verified — response structure and tone:**
+- Answers are short (2–4 sentences), lead with the number, bold the key figures/terms, and name
+  the accounting method used (e.g. "Accounting method: Accrual") under data-lookup answers.
+- Data-lookup answers (profit, invoices owed) often include an **"Open [X] Report >"** deep link
+  and a collapsed **"How this was calculated"** expander — both present on every data-lookup
+  answer observed.
+- How-to and troubleshooting answers include a **"Sources:"** list with real, specific MYOB help
+  article titles as links (e.g. "Inviting your accountant or bookkeeper," "Missing bank feed
+  transactions"). **This revises assumption §3.3 below** — Ask Iris *does* show source citations,
+  just to help articles, not to the user's own ledger data.
+- Every answer has thumbs up/down feedback icons, and 2–3 contextual follow-up suggestion chips
+  tailored to what was just asked (e.g. after a profit question: "What were my expenses this
+  year?", "How does this compare with last year?").
+- Loading states use short, personality-driven copy that varies by question type: "Running the
+  numbers…", "Checking the ledger…", "Checking with the CFO…", "Totalling things up…", "Thinking…".
+- For an ambiguous time period, Ask Iris did **not** block with a clarifying question first —
+  it answered with a stated best-effort assumption and invited a correction inline (e.g. "I used
+  the calendar month to date because I cannot see your pay period dates. If your pay period starts
+  on a different date, tell me the dates and I will check that range.") rather than refusing to
+  answer until clarified.
+
+**Verified — refusal pattern for out-of-scope / action requests**, confirming §2's "recommends,
+doesn't act" framing with the *exact* real wording:
+- Action request ("Can you pay this overdue bill for me?"): *"I cannot pay bills in your file. I
+  can walk you through the steps to record a bill payment in MYOB Business."* — refuse the action,
+  immediately offer the how-to alternative, same turn.
+- Fully out-of-scope ("What GST do I owe for this quarter?"): *"I cannot help with that. I can
+  answer questions about your business data or MYOB Business how-to."*
+
+**Unexpected finding — GST/BAS questions were refused outright**, not answered. "What GST do I owe
+for this quarter?" got the generic out-of-scope refusal above, not a BAS figure. This project's
+`tax_compliance_gst_bas` query category had assumed a working, mostly-successful BAS/GST lookup
+flow (§5 of the query taxonomy) based on the help-centre's description of "AI-assisted BAS data
+preparation." The live beta behaviour suggests that capability is either not yet live, scoped
+differently than the help copy implies, or gated behind a setting/plan this test file didn't have.
+**This simulation keeps that category's existing success-rate numbers** (changing them would
+cascade through the evaluation/cost/retention model and QA checks tuned around them), but the
+*conversation text* for `tax_compliance_gst_bas` now reflects this split honestly: pure
+ledger-lookup phrasing ("how much GST have I collected") is answered, while
+lodgment/readiness-framed phrasing ("is my BAS ready," "what GST do I owe") uses the real refusal
+wording. Flagged here so the discrepancy between the category's numeric success rate and its
+real-world refusal behaviour isn't silently buried in generator code.
+
 ## 3. Documented assumptions used to fill gaps
 
 These are invented for analytical richness and are **not MYOB facts.** Each is called out again
@@ -118,10 +168,14 @@ where it's used in the taxonomy/eval/cost docs.
    simulation's rates are designed to be *internally coherent and directionally realistic*
    (e.g. task-completing users retain better than users who got a poor first answer), not a
    forecast of MYOB's real numbers.
-3. **"Source citations" reframed as "data sources referenced"** — the public material gives no
-   evidence Ask Iris shows clickable source citations (unlike a RAG-over-documents assistant); it
-   answers from the user's own ledger data. The taxonomy therefore tracks which internal data
-   objects a response drew on (e.g. "P&L report," "Invoice list") instead of external citations.
+3. **"Source citations" reframed as "data sources referenced"** — **partially revised by §2.2's
+   hands-on test**: Ask Iris *does* show a "Sources:" list of help-article links on how-to/
+   troubleshooting answers. It does not cite sources on data-lookup answers (profit, invoices) —
+   those show a report deep-link and a "How this was calculated" expander instead, not a citation
+   list, because they're computed from the user's own ledger rather than retrieved from a
+   document. The taxonomy's `data_sources_referenced` field models the latter (which internal data
+   objects a lookup answer drew on); it does not yet model the former (which help article a how-to
+   answer cited) as a separate field — a reasonable follow-up if this were extended further.
 4. **Hallucination flagging** is modelled as a *human/automated evaluation outcome* on a sampled
    percentage of logged interactions, not as something an everyday user can detect and flag
    themselves (MYOB gives no evidence of a user-facing "flag as wrong" affordance beyond generic

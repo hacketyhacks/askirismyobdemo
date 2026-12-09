@@ -49,14 +49,24 @@ on the event types where they're meaningful (e.g. token/cost fields only on
 `query_category`, `query_intent`, `query_complexity`, `user_persona` (behaviour archetype),
 `business_segment`, `entry_point` (`top_nav_ask_iris` / `dashboard_suggestion` /
 `help_search_redirect`, or `follow_up` for turn 2+), `product_context`, `feature_context`,
-`query_length` (chars), `response_length` (chars), `model_name`, `model_version`,
-`model_latency_ms`, `time_to_first_token_ms`, `input_tokens`, `output_tokens`, `total_tokens`,
-`estimated_inference_cost_usd`, `response_confidence` (0-1), `clarification_required` (bool),
-`clarification_count`, `response_status` (`answered`/`refused`/`error`/`timeout`/
-`low_confidence`/`unanswered`), `error_type`, `user_feedback` (1-5 rating, only on
-`ask_iris_response_rated`), `data_sources_referenced` (`;`-joined list), `recommended_action`,
-`action_taken` (bool), `task_completion_status` (`completed`/`attempted`/`not_taken`/
-`not_applicable`), `user_goal_achieved` (bool), `device_type`, `turn_number`.
+`query_length` (chars), `response_length` (chars), `query_text`, `response_text`, `model_name`,
+`model_version`, `model_latency_ms`, `time_to_first_token_ms`, `input_tokens`, `output_tokens`,
+`total_tokens`, `estimated_inference_cost_usd`, `response_confidence` (0-1),
+`clarification_required` (bool), `clarification_count`, `response_status`
+(`answered`/`refused`/`error`/`timeout`/`low_confidence`/`unanswered`), `error_type`,
+`user_feedback` (1-5 rating, only on `ask_iris_response_rated`), `data_sources_referenced`
+(`;`-joined list), `recommended_action`, `action_taken` (bool), `task_completion_status`
+(`completed`/`attempted`/`not_taken`/`not_applicable`), `user_goal_achieved` (bool),
+`device_type`, `turn_number`.
+
+`query_text` / `response_text` are fabricated conversation text (present on
+`ask_iris_query_submitted`, `ask_iris_clarification_requested`/`_provided`,
+`ask_iris_follow_up_submitted`, and `ask_iris_response_generated` — empty elsewhere). MYOB hasn't
+published real Ask Iris transcripts, so this isn't real user data; it's grounded in the verified
+facts in [01_research_summary.md](01_research_summary.md) plus a hands-on session using Ask Iris
+in a live MYOB Business file (see research summary section 2.2) to copy its real response style,
+refusal wording, and report/help-article link patterns. See `CATEGORY_QA` in
+`scripts/generate_dataset.py` for the template bank.
 
 ## `data/ask_iris_evaluations.csv`
 
@@ -105,7 +115,7 @@ on the event types where they're meaningful (e.g. token/cost fields only on
 | `first_open_date`, `first_query_date` | datetime | |
 | `activated`, `activation_date`, `days_to_activation`, `interactions_before_activation`, `activation_journey_type` | — | See [activation definition](06_adoption_activation_retention.md) |
 | `d1_retained` … `d90_retained` | bool | Returned within N days of first query |
-| `d1_censored` … `d90_censored` | bool | True if the window extends past the observation end date (2026-12-07) |
+| `d1_censored` … `d90_censored` | bool | True if the window extends past the observation end date (yesterday, by default — see [08_qa_validation.md](08_qa_validation.md)) |
 | `total_queries_90d`, `total_conversations_90d`, `total_product_events_90d` | int | |
 | `pre_iris_product_event_rate`, `post_iris_product_event_rate` | float | Product events per active day, before vs. after first Ask Iris use |
 | `engagement_lift_pct` | float | % change, post vs. pre (brief §9's "does Ask Iris drive broader engagement" question, made directly computable — correlational, not causal; see caveat in that doc) |
