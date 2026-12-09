@@ -58,10 +58,18 @@ python scripts/validate_dataset.py     # 30 automated QA checks, exits non-zero 
 ### Import into Amplitude
 
 ```sh
+# Layer A + B events (classic Batch Event Upload API)
 python scripts/amplitude_upload.py --dry-run --limit 20      # inspect payloads, no network calls
 AMPLITUDE_API_KEY=your_key python scripts/amplitude_upload.py --limit 500   # test project first
 AMPLITUDE_API_KEY=your_key python scripts/amplitude_upload.py               # full backfill
+
+# Evaluations/costs/conversations/cohorts (reference data -> events + user properties)
+AMPLITUDE_API_KEY=your_key python scripts/amplitude_upload_reference.py
+
+# Agent Analytics (Monitor/Sessions/Evaluators) -- separate "[Agent] ..." event schema
+AMPLITUDE_API_KEY=your_key python scripts/agent_analytics_upload.py
 ```
 
-Full walkthrough, field mapping, and what's native vs. custom vs. unsupported in Amplitude:
-[docs/09_amplitude_setup_guide.md](docs/09_amplitude_setup_guide.md).
+Full walkthrough, field mapping, caveats (synthetic conversation text, 14-day Sessions lookback
+on entry plans, evaluators don't score retroactively), and what's native vs. custom vs. unsupported
+in Amplitude: [docs/09_amplitude_setup_guide.md](docs/09_amplitude_setup_guide.md).

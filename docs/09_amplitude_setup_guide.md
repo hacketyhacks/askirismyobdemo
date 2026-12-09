@@ -1,23 +1,36 @@
 # Amplitude setup and analysis guide
 
-## Two different Amplitude surfaces — pick the right one
+## Three ways to get this data into Amplitude — pick the right one
 
-Amplitude has **two** relevant ways to get AI data in, and they're for different jobs:
+Amplitude has **three** relevant ingestion paths, and they're for different jobs:
 
 1. **Batch Event Upload API** (`https://api2.amplitude.com/batch`) — the classic event-ingestion
-   API. This is the right tool for **backfilling a historical dataset**, which is what this repo
-   has. `scripts/amplitude_upload.py` uses this.
+   API. This is the right tool for **backfilling a historical dataset** of ordinary product/AI
+   events, which is most of what this repo has. `scripts/amplitude_upload.py` (Layer A + B events)
+   and `scripts/amplitude_upload_reference.py` (evaluations/costs/conversations/cohorts, via
+   distinct `ai_*_recorded` event types plus the Identify API for user properties) both use this.
 2. **Amplitude Agent Analytics SDK** — a newer SDK that wraps a *live* LLM client call
    (OpenAI/Anthropic/Gemini/Bedrock) as it happens, auto-computing cost from token counts and
    grouping turns into sessions with 40+ built-in properties. This is what MYOB would wire into
-   the **real** Ask Iris backend going forward — it is not a bulk-CSV-import tool, so it isn't
-   used here, but is worth planning for post-interview.
+   the **real** Ask Iris backend going forward.
    ([Agent Analytics setup](https://amplitude.com/docs/amplitude-ai/agent-analytics/setup))
+3. **Agent Analytics' own event schema, sent by hand** — Agent Analytics (the Monitor / Sessions /
+   Evaluators product) only recognizes its own `[Agent] ...` event taxonomy
+   ([taxonomy reference](https://amplitude.com/docs/amplitude-ai/agent-analytics/taxonomy)).
+   Amplitude's FAQ confirms these events don't have to come from the live SDK — you can emit them
+   yourself via `track()` or a direct HTTP POST to `https://api2.amplitude.com/2/httpapi` (**not**
+   `/batch`), and Amplitude sessionizes and enriches them identically. `scripts/agent_analytics_upload.py`
+   does this: it maps `ask_iris_query_submitted`/`response_generated`/`response_rated` and
+   `action_started`+`action_completed` pairs, plus one `[Agent] Session End` per row of
+   `conversations.csv`, into `[Agent] User Message` / `AI Response` / `Score` / `Tool Call` /
+   `Session End` events. This was validated against a live project — Amplitude correctly
+   recognized the backfilled events as agent sessions (see caveats below).
 
-This dataset is uploaded as **ordinary Amplitude events** with a rich, custom property schema —
-Layer A and Layer B are both just events, joined by shared IDs. You get funnels, retention,
-cohorts and segmentation natively; you get Agent-Analytics-specific session scoring UI only if
-you later move to the live SDK.
+Most of this dataset is uploaded as **ordinary Amplitude events** with a rich, custom property
+schema — Layer A and Layer B are both just events, joined by shared IDs. You get funnels,
+retention, cohorts and segmentation natively. Agent-Analytics-specific session scoring UI
+(Monitor/Sessions/Evaluators) needs path 3 above — it's a genuinely separate taxonomy, not
+something the `/batch`-uploaded events feed into.
 
 ## Import steps
 
@@ -41,10 +54,44 @@ you later move to the live SDK.
    `ask_iris_events.csv` as Amplitude events, batched at ≤2,000 events/request (the API's limit),
    with `insert_id` set to each row's `event_id` so a retried batch can't double-count.
 4. **`ask_iris_evaluations.csv`, `ask_iris_costs.csv`, `conversations.csv`, and
-   `user_cohorts.csv` are not uploaded as events.** They're reference/rollup tables meant for
-   joins in a notebook, warehouse, or Amplitude's CSV-upload-as-cohort feature — treating a
-   quality score or a derived retention flag as a Stream event would double-count and pollute
-   funnels built on the raw event stream.
+   `user_cohorts.csv` are not uploaded via `amplitude_upload.py`.** Raw-events treatment would
+   double-count and pollute funnels built on the Layer A/B event stream. Instead:
+   ```sh
+   python scripts/amplitude_upload_reference.py --dry-run --limit 5   # validate shape first
+   AMPLITUDE_API_KEY=your_project_key python scripts/amplitude_upload_reference.py
+   ```
+   `user_cohorts.csv` goes in via the **Identify API** (`/identify`) as user properties — no
+   events emitted, just enriches every user's profile (activation flag, retention flags,
+   archetype, engagement lift, etc.) for segmentation/filtering anywhere in Amplitude.
+   `ask_iris_evaluations.csv`, `ask_iris_costs.csv`, and `conversations.csv` go in as three
+   distinct event types — `ai_evaluation_recorded`, `ai_cost_recorded`, `ai_conversation_summary`
+   — timestamped via a join back to the raw event stream (`query_id`/`conversation_id`). Being
+   distinct event *types* from the Layer A/B interaction stream, they won't appear in or pollute
+   funnels/retention built on product/Ask-Iris events unless deliberately selected — but they're
+   now chartable (e.g. average `accuracy_score` or `total_interaction_cost_usd` by category) and
+   joinable back to the raw stream the same way a SQL join would be.
+5. **Agent Analytics backfill (optional, separate product surface):**
+   ```sh
+   python scripts/agent_analytics_upload.py --dry-run --limit 20
+   AMPLITUDE_API_KEY=your_project_key python scripts/agent_analytics_upload.py
+   ```
+   Populates Agent Analytics' Monitor/Sessions/Evaluators views (path 3 above). Three caveats,
+   all inherent to this being a *historical backfill* of a product built for *live* data:
+   - **No real conversation text exists in this dataset** (by design — see
+     [docs/01_research_summary.md](01_research_summary.md) on what's fabricated vs. real). The
+     required `$llm_message` field is a clearly-labeled synthetic placeholder built from
+     structured fields (category, intent, confidence, etc.), not a real transcript. An LLM-as-judge
+     evaluator configured in Amplitude will be judging that placeholder — fine for exploring the
+     UI/workflow, but say so before presenting a resulting "quality score" as if it reflects real
+     conversations.
+   - **Evaluators don't score retroactively.** After backfilling, go to
+     **Agent Analytics → Evaluators → Runs** and trigger a run against the uploaded sessions —
+     it won't happen automatically.
+   - **Session visibility is capped by your plan's lookback window** (14 days on entry-level
+     plans). Validated live: of 963 conversations, only the ~119 within the last 14 days of the
+     90-day window were browsable in **Sessions**; older ones are ingested (and may still feed
+     Monitor-level aggregates, which typically use longer standard event retention) but are
+     individually locked behind an upgrade.
 
 ## Field mapping
 
@@ -66,12 +113,12 @@ you later move to the live SDK.
 | Retention charts (N-day, bracket) | **Native**, but see caveat below — Amplitude computes its own retention from raw events, which may not exactly equal `user_cohorts.csv`'s `d{n}_retained` (that file encodes the brief's specific right-censoring-aware definition; Amplitude's built-in retention chart uses its own return-event definition) |
 | Behavioural cohorts (e.g. "users who got `response_status=low_confidence` and never returned") | **Native**, via Amplitude's cohort builder on event properties |
 | User segmentation by `customer_segment`, `subscription_tier`, `behaviour_archetype`, etc. | **Native**, via `user_properties` |
-| Conversation-level analysis (reconstructing a multi-turn chat) | **Custom** — doable via `conversation_id` grouping in Amplitude's event segmentation / a saved query, or by analysing `conversations.csv` directly outside Amplitude; Amplitude has no first-class "conversation" object for Batch-API-imported data (that's an Agent-Analytics-SDK-only concept) |
+| Conversation-level analysis (reconstructing a multi-turn chat) | **Custom** via `conversation_id` grouping in Amplitude's event segmentation / a saved query on the `/batch`-uploaded events, or by analysing `conversations.csv` directly outside Amplitude. **Native-ish** via Agent Analytics Sessions (`scripts/agent_analytics_upload.py`) — a real first-class "conversation" object, but only for conversations within the plan's lookback window (14 days on entry plans) |
 | Cost per interaction (`estimated_inference_cost_usd` on `ask_iris_response_generated`) | **Native as a property**, chartable directly; cost *trends* and *averages* work natively |
 | Cost per successful outcome (brief §7's key distinction) | **Calculated** — requires joining `ask_iris_costs.csv`'s `task_completion_status` against cost, which Amplitude's UI alone won't do; use a notebook/warehouse pull, or Amplitude's formula/computed-property features if your plan includes them |
-| The ten independent AI-quality dimensions | **Custom properties only** if pushed as event properties (not done here, to avoid event bloat) — `ask_iris_evaluations.csv` is designed for external BI/notebook analysis, not native Amplitude charting, because none of these scores are on the event stream itself |
-| Activation (this project's specific definition) | **Calculated** — it's a cross-event, cross-layer join (`user_cohorts.csv` does this offline); Amplitude's own "Activation" templates define it differently (typically N uses of a feature) and would need a custom computed cohort to match |
-| True agent-session scoring UI (Agent Analytics' native conversation/session scoring surface) | **Not supported** for Batch-API-imported historical data — that UI is only available through the live Agent Analytics SDK |
+| The ten independent AI-quality dimensions | **Native as event properties** via `scripts/amplitude_upload_reference.py`'s `ai_evaluation_recorded` events (chartable/filterable directly), or external BI/notebook analysis on `ask_iris_evaluations.csv` directly if you'd rather keep them off the event stream entirely |
+| Activation (this project's specific definition) | **Calculated**, but now also **pushed as a user property** (`activated`, `activation_date`, etc. via `amplitude_upload_reference.py`'s Identify call) — it's a cross-event, cross-layer join done offline in `user_cohorts.csv`; Amplitude's own "Activation" templates define it differently (typically N uses of a feature) and would need a custom computed cohort to match from raw events alone |
+| True agent-session scoring UI (Agent Analytics' Monitor/Sessions/Evaluators) | **Supported via hand-built `[Agent] ...` events** (`scripts/agent_analytics_upload.py`), validated against a live project — not an SDK-only concept after all, per Amplitude's own FAQ. Caveats: no real conversation text exists in this dataset (synthetic placeholder `$llm_message`), evaluators must be run manually (no retroactive auto-scoring), and Sessions browsing is capped by the plan's lookback window (14 days on entry plans) |
 
 ## Recommended charts, funnels, cohorts, and dashboards (brief §13)
 
