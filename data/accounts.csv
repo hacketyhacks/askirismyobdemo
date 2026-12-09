@@ -1,0 +1,91 @@
+account_id,business_name,industry,customer_segment,subscription_tier,employee_count,uses_external_accountant,primary_region
+acct_0001,Business 001 Retail,Retail,small_business,Pro,5,False,AU
+acct_0002,Business 002 Other,Other Services,small_business,Lite,8,True,AU
+acct_0003,Business 003 Professional,Professional Services,sole_trader,Solo,0,True,AU
+acct_0004,Business 004 Other,Other Services,sole_trader,Solo,0,False,AU
+acct_0005,Business 005 Retail,Retail,sole_trader,Lite,0,False,AU
+acct_0006,Business 006 Health,Health & Wellness,micro_business,Lite,2,True,AU
+acct_0007,Business 007 Creative,Creative & Marketing,micro_business,Pro,2,False,AU
+acct_0008,Business 008 Other,Other Services,small_business,Lite,8,True,AU
+acct_0009,Business 009 Creative,Creative & Marketing,micro_business,Lite,0,True,AU
+acct_0010,Business 010 Health,Health & Wellness,sole_trader,Pro,0,False,AU
+acct_0011,Business 011 E-commerce,E-commerce,growing_business,Pro,31,False,AU
+acct_0012,Business 012 Health,Health & Wellness,micro_business,Pro,0,False,AU
+acct_0013,Business 013 Professional,Professional Services,sole_trader,Solo,0,False,AU
+acct_0014,Business 014 Other,Other Services,accountant_managed,Pro,10,True,AU
+acct_0015,Business 015 Retail,Retail,growing_business,Pro,10,False,AU
+acct_0016,Business 016 Hospitality,Hospitality,micro_business,Lite,2,False,AU
+acct_0017,Business 017 Real,Real Estate,micro_business,Solo,1,False,AU
+acct_0018,Business 018 Health,Health & Wellness,small_business,Pro,8,False,AU
+acct_0019,Business 019 Professional,Professional Services,micro_business,Pro,1,False,AU
+acct_0020,Business 020 Retail,Retail,sole_trader,Lite,0,False,AU
+acct_0021,Business 021 E-commerce,E-commerce,sole_trader,Lite,0,False,AU
+acct_0022,Business 022 Real,Real Estate,small_business,Pro,10,False,AU
+acct_0023,Business 023 Hospitality,Hospitality,sole_trader,Lite,0,False,AU
+acct_0024,Business 024 Creative,Creative & Marketing,sole_trader,Solo,0,False,AU
+acct_0025,Business 025 Health,Health & Wellness,micro_business,Pro,1,False,AU
+acct_0026,Business 026 Health,Health & Wellness,sole_trader,Lite,0,False,AU
+acct_0027,Business 027 Creative,Creative & Marketing,sole_trader,Lite,0,False,AU
+acct_0028,Business 028 Other,Other Services,growing_business,Premier,28,False,AU
+acct_0029,Business 029 Creative,Creative & Marketing,sole_trader,Lite,0,False,AU
+acct_0030,Business 030 Retail,Retail,micro_business,Lite,0,True,AU
+acct_0031,Business 031 Hospitality,Hospitality,micro_business,Pro,1,False,AU
+acct_0032,Business 032 Other,Other Services,micro_business,Lite,3,False,AU
+acct_0033,Business 033 Professional,Professional Services,accountant_managed,Premier,12,True,AU
+acct_0034,Business 034 Creative,Creative & Marketing,accountant_managed,Pro,14,True,AU
+acct_0035,Business 035 Professional,Professional Services,sole_trader,Solo,0,True,AU
+acct_0036,Business 036 Professional,Professional Services,small_business,Lite,12,True,AU
+acct_0037,Business 037 Retail,Retail,sole_trader,Lite,0,True,AU
+acct_0038,Business 038 Real,Real Estate,sole_trader,Solo,0,False,AU
+acct_0039,Business 039 Real,Real Estate,accountant_managed,Pro,15,True,AU
+acct_0040,Business 040 Professional,Professional Services,growing_business,Pro,35,False,AU
+acct_0041,Business 041 Retail,Retail,micro_business,Lite,0,True,AU
+acct_0042,Business 042 Hospitality,Hospitality,small_business,Lite,5,False,AU
+acct_0043,Business 043 Construction,Construction & Trades,sole_trader,Solo,0,False,AU
+acct_0044,Business 044 Real,Real Estate,accountant_managed,Premier,3,True,AU
+acct_0045,Business 045 Other,Other Services,sole_trader,Lite,0,False,AU
+acct_0046,Business 046 Professional,Professional Services,accountant_managed,Lite,15,True,AU
+acct_0047,Business 047 E-commerce,E-commerce,micro_business,Pro,1,False,AU
+acct_0048,Business 048 Health,Health & Wellness,accountant_managed,Premier,14,True,AU
+acct_0049,Business 049 Other,Other Services,micro_business,Lite,3,False,AU
+acct_0050,Business 050 Retail,Retail,micro_business,Lite,0,False,AU
+acct_0051,Business 051 Real,Real Estate,sole_trader,Solo,0,False,AU
+acct_0052,Business 052 Other,Other Services,sole_trader,Solo,0,False,AU
+acct_0053,Business 053 Professional,Professional Services,small_business,Pro,11,False,AU
+acct_0054,Business 054 Hospitality,Hospitality,small_business,Pro,11,False,AU
+acct_0055,Business 055 Health,Health & Wellness,micro_business,Lite,2,False,AU
+acct_0056,Business 056 Health,Health & Wellness,micro_business,Lite,0,True,AU
+acct_0057,Business 057 Hospitality,Hospitality,small_business,Lite,5,False,AU
+acct_0058,Business 058 Creative,Creative & Marketing,sole_trader,Lite,0,False,AU
+acct_0059,Business 059 Construction,Construction & Trades,micro_business,Lite,2,False,AU
+acct_0060,Business 060 Other,Other Services,accountant_managed,Lite,9,True,AU
+acct_0061,Business 061 Hospitality,Hospitality,accountant_managed,Premier,4,True,AU
+acct_0062,Business 062 Hospitality,Hospitality,sole_trader,Lite,0,False,AU
+acct_0063,Business 063 Professional,Professional Services,micro_business,Pro,1,False,AU
+acct_0064,Business 064 Other,Other Services,growing_business,Premier,11,True,AU
+acct_0065,Business 065 Health,Health & Wellness,micro_business,Solo,2,False,AU
+acct_0066,Business 066 Health,Health & Wellness,small_business,Lite,9,False,AU
+acct_0067,Business 067 Retail,Retail,micro_business,Solo,1,False,AU
+acct_0068,Business 068 Other,Other Services,growing_business,Pro,16,True,AU
+acct_0069,Business 069 Retail,Retail,micro_business,Pro,1,False,AU
+acct_0070,Business 070 Creative,Creative & Marketing,small_business,Pro,8,False,AU
+acct_0071,Business 071 Professional,Professional Services,small_business,Premier,4,False,AU
+acct_0072,Business 072 Creative,Creative & Marketing,sole_trader,Lite,0,False,AU
+acct_0073,Business 073 Professional,Professional Services,small_business,Pro,3,False,AU
+acct_0074,Business 074 Real,Real Estate,sole_trader,Solo,0,False,AU
+acct_0075,Business 075 Health,Health & Wellness,micro_business,Pro,1,False,AU
+acct_0076,Business 076 E-commerce,E-commerce,small_business,Pro,3,False,AU
+acct_0077,Business 077 Other,Other Services,sole_trader,Solo,0,False,AU
+acct_0078,Business 078 Retail,Retail,micro_business,Solo,2,False,AU
+acct_0079,Business 079 Health,Health & Wellness,accountant_managed,Lite,13,True,AU
+acct_0080,Business 080 Creative,Creative & Marketing,micro_business,Lite,0,False,AU
+acct_0081,Business 081 Health,Health & Wellness,small_business,Lite,8,True,AU
+acct_0082,Business 082 Other,Other Services,accountant_managed,Pro,6,True,AU
+acct_0083,Business 083 Hospitality,Hospitality,micro_business,Pro,2,False,AU
+acct_0084,Business 084 Hospitality,Hospitality,small_business,Pro,6,False,AU
+acct_0085,Business 085 Creative,Creative & Marketing,small_business,Pro,6,False,AU
+acct_0086,Business 086 E-commerce,E-commerce,sole_trader,Lite,0,False,AU
+acct_0087,Business 087 Health,Health & Wellness,small_business,Pro,2,False,AU
+acct_0088,Business 088 Creative,Creative & Marketing,sole_trader,Solo,0,False,AU
+acct_0089,Business 089 Real,Real Estate,sole_trader,Lite,0,False,AU
+acct_0090,Business 090 Hospitality,Hospitality,small_business,Pro,12,False,AU

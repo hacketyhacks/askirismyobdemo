@@ -1,0 +1,2 @@
+pandas>=2.0
+requests>=2.31  # optional, only needed for the real (non --dry-run) Amplitude upload
